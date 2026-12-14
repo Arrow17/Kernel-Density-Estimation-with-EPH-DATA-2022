@@ -2,15 +2,14 @@
 # Distribución del ingreso de los hogares en aglomerados de mas de 500mil habitantes ###
 # https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos
 # Diccionario de variables: https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_registro_1T2021.pdf
-# Datos del primer trimestre del 2021 
+# Datos del segundo trimestre de 2022 (usu_individual_T222) 
 
 # Librerias
 
 library(readxl)
 
 # Gestionando la base de datos
-dir <- file.choose()
-eph <- read.table(file=dir, sep = ';', dec = '.',header = T)
+eph <- read.table(file = "data/usu_individual_T222.txt", sep = ';', dec = '.',header = T)
 dim(eph) # Muestra (nos interesan lad variables: "ITF" y "V1")
 head(eph, 3) # Primeras 3 filas en los datos.
 attach(eph)
@@ -55,7 +54,6 @@ hist(ITFV, main = 'Ingresos estandarizados', freq = F,
 lines(non.par.dens.2$x,non.par.dens.2$y, col = 'red', lty = 2 ,lwd = 2)
 
 # Si damos una mirada mas profunda a la distribucion de los ingresos
-x11()
 par(mar = c(4,4,1,1))
 hist(ITFV, main = 'Ingresos estandarizados', freq = F, 
      ylim = c(0,1), breaks = 1000, xlim = c(-1,4))
